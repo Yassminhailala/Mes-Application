@@ -20,7 +20,7 @@ public class Service<T> implements IDao<T> {
         try {
             session = HibernateUtil.getSessionFactory().openSession();
             tx = session.beginTransaction();
-            session.persist(o);  // ← Utilise persist() au lieu de save()
+            session.save(o);
             tx.commit();
             return o;
         } catch (Exception e) {
@@ -39,9 +39,9 @@ public class Service<T> implements IDao<T> {
         try {
             session = HibernateUtil.getSessionFactory().openSession();
             tx = session.beginTransaction();
-            T merged = session.merge(o);  // ← Utilise merge() au lieu de update()
+            session.update(o);
             tx.commit();
-            return merged;
+            return o;
         } catch (Exception e) {
             if (tx != null) tx.rollback();
             e.printStackTrace();
@@ -58,8 +58,7 @@ public class Service<T> implements IDao<T> {
         try {
             session = HibernateUtil.getSessionFactory().openSession();
             tx = session.beginTransaction();
-            T attached = session.merge(o);  // ← Attache l'objet d'abord
-            session.remove(attached);        // ← Utilise remove() au lieu de delete()
+            session.delete(o);
             tx.commit();
             return true;
         } catch (Exception e) {

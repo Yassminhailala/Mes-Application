@@ -11,24 +11,16 @@ public class HibernateUtil {
         if (sessionFactory == null) {
             try {
                 Configuration configuration = new Configuration();
-
-                // Configuration via application.properties
-                configuration.setProperty("hibernate.connection.driver_class", "com.mysql.cj.jdbc.Driver");
-                configuration.setProperty("hibernate.connection.url", "jdbc:mysql://localhost:3306/gestion_projets");
-                configuration.setProperty("hibernate.connection.username", "root");
-                configuration.setProperty("hibernate.connection.password", "");
-                configuration.setProperty("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
-                configuration.setProperty("hibernate.show_sql", "true");
-                configuration.setProperty("hibernate.hbm2ddl.auto", "update");
+                configuration.configure("hibernate.cfg.xml");
 
                 // Ajouter toutes les classes entités
-                configuration.addAnnotatedClass(Employe.class);
-                configuration.addAnnotatedClass(Projet.class);
-                configuration.addAnnotatedClass(Tache.class);
-                configuration.addAnnotatedClass(EmployeTache.class);
+                configuration.addAnnotatedClass(Categorie.class);
+                configuration.addAnnotatedClass(Produit.class);
+                configuration.addAnnotatedClass(Commande.class);
+                configuration.addAnnotatedClass(LigneCommande.class);
 
                 sessionFactory = configuration.buildSessionFactory();
-                System.out.println("✅ Hibernate configuré avec succès !");
+                System.out.println("✅ Toutes les entités enregistrées dans Hibernate");
             } catch (Exception e) {
                 System.err.println("❌ Erreur configuration Hibernate: " + e.getMessage());
                 e.printStackTrace();
